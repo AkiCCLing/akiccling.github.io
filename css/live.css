@@ -1,4 +1,4 @@
-#body-wrap:is(.type-live,.type-events) #content-inner {max-width:1300px;padding:28px 22px 60px}
+#body-wrap:is(.type-live,.type-events,.type-discs) #content-inner {max-width:1300px;padding:28px 22px 60px}
 #live-log {
   --panel:#fff; --ink:#172e3a; --soft:#546c79; --rule:#d9e6eb; --pill:#f3f8fa; --teal:#007b76;
   width:100%;min-width:0;color:var(--ink);line-height:1.6;
@@ -16,20 +16,29 @@
 .ll-hero,.ll-bar,.ll-meta,.ll-group,.ll-heading {display:flex;align-items:center;gap:10px}
 .ll-hero,.ll-bar,.ll-meta {justify-content:space-between}
 #live-log .ll-hero {
-  position:relative;padding:34px 4%;color:#f1fffe;isolation:isolate;
+  --grid:#007b7610;
+  position:relative;padding:34px 4%;isolation:isolate;
+  background:radial-gradient(ellipse at 84% 8%,#9debe572,transparent 48%),radial-gradient(ellipse at 35% 130%,#d6d3ff80,transparent 43%),var(--panel);
+}
+[data-theme=dark] #live-log .ll-hero {
+  --grid:#65efe511;
+  color:#f1fffe;
   background:radial-gradient(ellipse at 84% 8%,#13787866,transparent 48%),radial-gradient(ellipse at 35% 130%,#55447577,transparent 43%),#10212a;
   border-color:#24545b
 }
 .ll-hero:before,.ll-hero:after {position:absolute;content:"";inset:0;z-index:-1}
-.ll-hero:before {background:repeating-linear-gradient(45deg,#65efe511 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,#65efe511 0 1px,transparent 1px 24px);mask-image:linear-gradient(95deg,#0002,#000)}
+.ll-hero:before {background:repeating-linear-gradient(45deg,var(--grid) 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,var(--grid) 0 1px,transparent 1px 24px);mask-image:linear-gradient(95deg,#0002,#000)}
 .ll-hero:after {top:auto;height:3px;background:linear-gradient(90deg,#25c8bf 18%,#ffc43e 18% 34%,#ffea78 34% 50%,#f27aa0 50% 67%,#ef5856 67% 84%,#55acff 84%)}
 .ll-kicker {font:bold 12px/1.6 system-ui;letter-spacing:2.5px;color:var(--teal);margin-bottom:10px}
-.ll-hero .ll-kicker {color:#67e6db}
+[data-theme=dark] .ll-hero .ll-kicker {color:#67e6db}
 .ll-kicker:before {content:"";display:inline-block;vertical-align:middle;width:20px;height:2px;margin-right:10px;background:currentColor}
 #live-log h1 {font-size:clamp(27px,4vw,44px);font-weight:900;letter-spacing:1px}
-.ll-summary {color:#b0c9d4;margin-top:13px}
-.ll-total {padding:18px 34px;border:1px solid #89f3ef35;border-radius:15px;background:#132832cc;line-height:1.2;color:#c7e1e6}
-.ll-total strong {font:900 54px/1.18 system-ui;color:#fff;margin-right:4px}
+.ll-summary {color:var(--soft);margin-top:13px}
+.ll-total {padding:18px 34px;border:1px solid var(--rule);border-radius:15px;background:#ffffffcc;line-height:1.2;color:var(--soft)}
+.ll-total strong {font:900 54px/1.18 system-ui;color:var(--ink);margin-right:4px}
+[data-theme=dark] .ll-summary {color:#b0c9d4}
+[data-theme=dark] .ll-total {border-color:#89f3ef35;background:#132832cc;color:#c7e1e6}
+[data-theme=dark] .ll-total strong {color:#fff}
 .ll-total svg {margin-top:7px;display:block}
 .ll-filters {padding:15px 22px;margin-top:18px}
 #live-log .ll-expand {font-weight:700}
@@ -82,7 +91,7 @@ html:has(.ll-modal[open]) {overflow:hidden}
 .ll-table a {display:inline-block;color:var(--teal);margin-top:15px;font-size:12px}
 @media(max-width:980px){.ll-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
-  #body-wrap:is(.type-live,.type-events) #content-inner {padding:16px 12px 50px}
+  #body-wrap:is(.type-live,.type-events,.type-discs) #content-inner {padding:16px 12px 50px}
   .ll-grid {grid-template-columns:1fr;gap:14px}
   #live-log .ll-hero {padding:22px 14px}
   .ll-total {padding:12px;font-size:12px}
@@ -126,3 +135,36 @@ html:has(.ll-modal[open]) {overflow:hidden}
 .ev-body dd {margin:0}
 .ev-days div {display:grid;text-align:center;flex:1 1 85px;gap:4px;padding:12px 5px;font-size:14px}
 .ev-body p {border-left:3px solid var(--accent);margin:18px 0 0;padding:10px 14px;background:var(--pill)}
+
+/* CD / BD collection */
+.disc-log .ll-grid {grid-template-columns:repeat(auto-fill,minmax(min(222px,100%),1fr))}
+.disc-log .ll-cover {aspect-ratio:1;background-color:var(--pill)}
+.disc-log .ll-cover img {object-fit:contain;background:var(--pill)}
+.disc-log .ll-info {padding:14px;overflow-wrap:anywhere}
+.disc-log .ll-info strong {font-size:16px}
+.disc-log .ll-heading strong,.disc-log .ll-heading>span {background:var(--panel);padding:3px 10px;border-radius:10px}
+.disc-search {display:block;width:100%;padding:9px 14px;margin:4px 0 10px;border-radius:12px;background:var(--pill);color:var(--ink);border:1px solid var(--rule);font:inherit}
+.disc-search::placeholder {color:var(--soft)}
+.disc-search:focus {outline:2px solid var(--teal)}
+#live-log.disc-log dialog {width:min(740px,94vw)}
+.disc-intro {display:flex;align-items:center;gap:18px;overflow-wrap:anywhere}
+.disc-intro img {width:100px;height:100px;object-fit:contain;border-radius:9px}
+.disc-tabs,.disc-links {display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--rule)}
+.disc-tabs {position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--rule)}
+#live-log .disc-tabs button {padding:5px 13px;background:var(--pill);border-radius:20px;color:var(--soft);border:1px solid var(--rule);font-size:13px}
+#live-log .disc-tabs button:is(:hover,[aria-pressed=true]) {border-color:var(--teal);color:var(--teal);background:#20cbb519}
+.disc-tracks {padding:10px 25px 16px}
+.disc-tracks b {display:block;padding:8px 0;color:var(--teal)}
+.disc-row {display:flex;gap:16px;padding:10px 0;align-items:baseline;overflow-wrap:anywhere}
+.disc-row+.disc-row {border-top:1px solid var(--rule)}
+.disc-row small {color:var(--soft);font-variant-numeric:tabular-nums}
+.disc-links a {color:var(--teal);font-size:13px;margin-right:10px}
+@media(max-width:650px){
+  .disc-log .ll-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .disc-log .ll-info {padding:10px}
+  .disc-log .ll-info strong {font-size:14px}
+  .disc-log :is(.ll-place,.ll-meta) {font-size:11px;gap:3px;flex-wrap:wrap}
+  .disc-intro {display:block}
+  .disc-intro img {width:68px;height:68px;margin-bottom:8px}
+  .disc-tabs,.disc-links,.disc-tracks {padding-left:14px;padding-right:14px}
+}

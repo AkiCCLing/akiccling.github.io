@@ -6,15 +6,20 @@
   const selected = new Map()
   const heading = find('.ll-heading strong')
   const allLabel = heading.textContent
+  const search = find('.disc-search')
+  const normalize = text => text.normalize('NFKC').toLowerCase().trim()
+  const query = () => normalize(search?.value || '')
+  search?.addEventListener('input', update)
 
   function update() {
     let count = 0
     for (const card of cards) {
-      card.hidden = [...selected].some(([key, value]) => card.dataset[key] !== value)
+      card.hidden = [...selected].some(([key, value]) => !card.dataset[key].split('|').includes(value)) ||
+        (query() && !normalize(card.textContent).includes(query()))
       if (!card.hidden) count++
     }
-    heading.textContent = selected.size ? '筛选结果' : allLabel
-    find('.ll-heading span').textContent = count + ' 场'
+    heading.textContent = selected.size || query() ? '筛选结果' : allLabel
+    find('.ll-heading span').textContent = count + ' ' + root.dataset.unit
     find('.ll-empty').hidden = count > 0
     for (const button of root.querySelectorAll('.ll-group button')) {
       button.setAttribute('aria-pressed', selected.get(button.parentElement.dataset.key) === button.textContent)
@@ -34,7 +39,15 @@
       if (selected.get(key) === button.textContent) selected.delete(key)
       else selected.set(key, button.textContent)
       update()
+    } else if (button.matches('.disc-tabs button')) {
+      const modal = button.closest('dialog')
+      for (const tab of modal.querySelectorAll('.disc-tabs button')) {
+        tab.setAttribute('aria-pressed', tab === button)
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== button
+      }
+      modal.scrollTop = 0
     } else if (button.matches('.ll-reset')) {
+      if (search) search.value = ''
       selected.clear()
       update()
     } else if (button.matches('.ll-expand')) {
@@ -44,6 +57,11 @@
       button.querySelector('small').textContent = options.hidden ? '展开' : '收起'
     } else if (button.matches('.ll-open')) {
       const modal = document.getElementById(button.getAttribute('aria-controls'))
+      if (search) {
+        const pages = [...modal.querySelectorAll('.disc-tracks')]
+        const match = pages.findIndex(page => normalize(page.textContent).includes(query()))
+        modal.querySelectorAll('.disc-tabs button')[Math.max(0, match)].click()
+      }
       modal.showModal()
       modal.scrollTop = 0
     } else if (button.matches('.ll-close')) {
