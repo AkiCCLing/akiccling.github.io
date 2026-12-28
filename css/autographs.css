@@ -1,11 +1,12 @@
-#body-wrap.type-autographs #content-inner{max-width:1240px;padding:34px 20px 64px}
+#body-wrap.type-autographs #content-inner{max-width:1300px;padding:28px 22px 60px}
 #autographs{
-  --ink:#171827;--soft:#656680;--purple:#514be7;--card:#ffffffbc;--edge:#ffffffed;--surface:#fff;--chip:#e9e9ff;--tab:#5751e7;
+  --ink:#171827;--soft:#575970;--purple:#514be7;--card:#fffffff0;--edge:#dfe2ee;--surface:#fff;--chip:#e9e9ff;--tab:#5751e7;
+  --tint:#d6f5ff;--glow:#e1e3ff;
   width:100%;min-width:0;color:var(--ink);line-height:1.5
 }
-#body-wrap.type-autographs{background:radial-gradient(ellipse at 15% 2%,#e1e3ff,transparent 55%),radial-gradient(ellipse at 100% 40%,#d6f5ff,transparent 55%),#f6f7ff;background-attachment:fixed}
-[data-theme=dark] #body-wrap.type-autographs{background:radial-gradient(ellipse at 12% 0,#28264c,transparent 58%),radial-gradient(ellipse at 100% 40%,#163244,transparent 55%),#111321;background-attachment:fixed}
-[data-theme=dark] #autographs{--ink:#f4f4ff;--soft:#b5b9d0;--purple:#bebaff;--card:#24283ac9;--edge:#ffffff18;--surface:#1e2233;--chip:#3a395d}
+[data-theme=dark] #autographs{--ink:#f4f4ff;--soft:#b5b9d0;--purple:#bebaff;--card:#1e2233f0;--edge:#373c54;--surface:#1e2233;--chip:#3a395d;--tint:#163244;--glow:#302e58}
+#autographs :where(header,.ag-tools,details){background:var(--surface);border:1px solid var(--edge);border-radius:18px;box-shadow:0 5px 20px #1024360a;padding:15px 22px}
+#autographs header{padding:30px 4%;background:radial-gradient(ellipse at 84% 8%,var(--tint),transparent 55%),radial-gradient(ellipse at 32% 130%,var(--glow),transparent 55%),var(--surface)}
 #autographs [hidden]{display:none!important}
 #autographs button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 #autographs :focus-visible{outline:3px solid var(--purple);outline-offset:2px}
@@ -14,7 +15,7 @@
 #autographs h1{font-size:40px;margin-top:6px;letter-spacing:-1px}
 .ag-label{font:700 12px Arial;letter-spacing:3px;color:var(--purple)}
 #autographs header span,.ag-caption small,#autographs details,.ag-pager{font-size:14px;color:var(--soft)}
-.ag-tools{margin:22px 0 26px}
+.ag-tools{margin:18px 0 24px}
 #autographs .ag-tabs{gap:5px;flex-wrap:wrap;justify-content:start}
 #autographs .ag-tabs button{display:flex;align-items:center;gap:8px;padding:8px 15px;font-weight:600;border-radius:24px;font-size:14px}
 #autographs .ag-tabs button:hover{background:var(--chip)}
@@ -45,11 +46,21 @@ html:has(#autographs dialog[open]){overflow:hidden}
 #autographs dialog button{font-size:24px}
 .ag-view{margin:14px 0;background:#0c0d15;border-radius:14px;overflow:hidden;touch-action:pan-y pinch-zoom}
 .ag-view img{display:block;width:100%;height:min(64dvh,740px);object-fit:contain;cursor:zoom-in}
+.ag-view:has(+ .ag-thumbs) img{height:clamp(160px,94dvh - 248px,62dvh)}
+.ag-thumbs{position:relative;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:4px;margin:-6px 0 10px}
+#autographs .ag-thumbs button{width:clamp(48px,13vw,68px);height:clamp(48px,13vw,68px);display:block;padding:2px;border:2px solid transparent;border-radius:12px;background:none;opacity:.68}
+.ag-thumbs button:first-child{margin-left:auto}
+.ag-thumbs button:last-child{margin-right:auto}
+#autographs .ag-thumbs button:hover{opacity:1}
+#autographs .ag-thumbs button[aria-pressed=true]{opacity:1;border-color:var(--purple)}
+.ag-thumbs img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:8px}
 .ag-links{display:flex;gap:8px 14px;flex-wrap:wrap;overflow-wrap:anywhere}
 #autographs a{color:var(--purple);font-size:14px}
 .ag-pager{flex:none}
 @media(max-width:960px){.ag-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){
+ #autographs :is(.ag-tools,details){padding:12px}
+ #autographs header{padding:22px 14px;flex-wrap:wrap;gap:6px}
  #body-wrap.type-autographs #content-inner{padding:18px 12px 44px}
  .ag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
  #autographs .ag-stack{padding:12px;border-radius:17px}
